@@ -1,0 +1,267 @@
+<!-- Kirsten Claire Canda -->
+<!-- Started on 10/12/2026 -->
+<!-- cananada genshin page -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cananada - genshin</title>
+    <link href="images/favicon.ico" rel="icon" type="image/x-icon">
+    <style>
+        body {
+            background-image: url('images/background.gif');
+            background-size: cover;
+            background-repeat: repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 70rem;
+            height: 82rem;
+            border: 3px solid #6a823e;
+            border-radius: 10px;
+            display: grid;
+            align-content: stretch;
+            grid-template-areas:
+                "header header"
+                "akasha team-builder"
+                "notes update-countdown"
+                "footer footer";
+            grid-template-columns: 1fr 1.9fr;
+            grid-template-rows: 18rem max-content minmax(12rem, 1fr) 3rem;
+            gap: 10px;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+        
+        .header {
+            grid-area: header;
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+            border: 2px solid #6a823e;
+        }
+        .header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 33%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            image-rendering: optimizeQuality;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: -webkit-optimize-contrast;
+        }
+        .header-text {
+            font-weight: bold;
+            position: absolute;
+            bottom: 8px;
+            left: 26px;
+            color: #364023;
+            font-size: 4.5em;
+            font-weight: z-index 10;
+            text-shadow: 1px 1px 2px white;
+        }
+        .textbox-container {
+            align-self: start;
+            padding: 0 10px 10px;
+            background: #e7e8df;
+            border: 2px solid #526b43;
+            box-shadow: 4px 4px 0 #26302380;
+        }
+
+        .titlebar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 -10px 10px;
+            padding: 6px 9px;
+            color: white;
+            font-weight: bold;
+            background: linear-gradient(90deg, #436447, #9aac78);
+            border-bottom: 2px solid #526b43;
+        }
+
+        .notes-panel,
+        .update-countdown-panel {
+            align-self: stretch;
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .update-countdown-panel iframe {
+            flex: 1;
+            height: auto;
+            min-height: 0;
+            display: block;
+        }
+
+        .notes-container {
+            max-width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .notes-textarea {
+            box-sizing: border-box;
+            width: 100%;
+            flex: 1;
+            height: auto;
+            padding: 10px;
+            border: 2px solid #526b43;
+            border-radius: 5px;
+            resize: none;
+        }
+
+        .notes-button {
+            margin-top: 10px;
+            padding: 6px 12px;
+            background-color: #436447;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .notes-button:hover {
+            background-color: #364023;
+        }
+
+        .nav {
+            grid-area: nav;
+            background-color: #abac6c90;
+            border: 3px solid #6a823e;
+            border-radius: 5px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 32px;
+            color: white;
+        }
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            overflow-y: auto;
+        }
+        .nav-links li {
+            margin: 5px 0;
+            font-weight: bold;
+            background: linear-gradient(to bottom, #abac6c 0%, #c7a39b 100%);
+            border: 2px solid #6a823e;
+            border-radius: 5px;
+            padding: 5px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links li a {
+            text-decoration: none;
+            color: #364023;
+            font-size: 1.2rem;
+            flex-grow: 1;
+        }
+        .nav links li a:hover {
+            font-style: oblique;
+            color: #c7a39b;
+        }
+        
+        .footer {
+            grid-area: footer;
+            margin-top: 10px;
+            box-sizing: border-box;
+            height: 3rem;
+            background: linear-gradient(90deg, #abac6c, #c7a39b 0%, rgb(255, 223, 231) 52%, #abac6c 100%);
+            border: 3px solid #6a823e;
+            text-align: center;
+            padding: 7px 20px;
+        }
+
+
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="images/genshin_columbina.jpg">
+            <div class="header-text">cananada</div>
+        </div>
+
+<!-- AKASHA -->
+        <div class="textbox-container" style="grid-area: akasha;">
+            <div class="titlebar">
+                <span>Akasha</span>
+            </div>
+            
+            <iframe
+                src="https://akasha.cv/profile/820562183"
+                title="Akasha"
+                height="400"
+                style="width: 100%; border: none;"
+                loading="lazy">
+            </iframe>
+
+        </div>
+
+<!-- MONDLAB -->
+      <div class="textbox-container" style="grid-area: team-builder;">
+        <div class="titlebar">
+          <span>MondLab Team Builder</span>
+        </div>
+        
+        <iframe
+            src="https://mondlab.net/"
+            title="MondLab Team Builder"
+            height="400"
+            style="width: 100%; border: none;"
+            loading="lazy">
+        </iframe>
+    </div>
+
+<!-- NOTES -->
+        <div class="textbox-container notes-panel" style="grid-area: notes;">
+            <div class="titlebar">
+                <span>Notes</span>
+            </div>
+            <div class="notes-container">
+                <textarea class="notes-textarea" placeholder="Write any notes here..."></textarea>
+                <button class="notes-button">Save Notes</button>
+            </div>
+        </div>
+
+<!-- UPDATE COUNTDOWN -->
+       <div class="textbox-container update-countdown-panel" style="grid-area: update-countdown;">
+        <div class="titlebar">
+          <span>Update Countdown</span>
+        </div>
+        
+        <iframe
+            src="https://genshin-countdown.gengamer.in/"
+            title="Update Countdown"
+            height="400"
+            style="width: 100%; border: none;"
+            loading="lazy">
+        </iframe>
+    </div>
+
+
+    <div class= "footer">
+            © 2026 cananada
+        </div>
+    </div>
+
+</body>
+</html>

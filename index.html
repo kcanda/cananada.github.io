@@ -2,274 +2,304 @@
 <!-- Started on 30/6/2026 -->
 <!-- cananada Homepage -->
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>cananada</title>
-    <link href="images/favicon.ico" rel="icon" type="image/x-icon">
+    <link href="images/favicon.ico" rel="icon" type="image/x-icon" />
     <style>
-        body {
-            background-image: url('images/background.gif');
-            background-size: cover;
-            background-repeat: repeat;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            width: 70rem;
-            height: 82rem;
-            border: 3px solid #6a823e;
-            border-radius: 10px;
-            display: grid;
-            grid-template-areas:
-                "header header header"
-                "about main nav"
-                "about main2 nav"
-                "ad stamp statuscafe"
-                "chat calendar ad2"
-                "footer footer footer"
-            ;
-            grid-template-columns: 1fr 1.9fr 0fr;
-            grid-template-rows: 1.4fr 0.7fr 1.6fr 0.5fr 1fr 0.3fr 0fr;
-            gap: 10px;
-            padding: 10px;
-            margin-top: 6px;
-            margin-bottom: 6px;
-        }
-        .header {
-            grid-area: header;
-            position: relative;
-            overflow: hidden;
-            border-radius: 5px;
-            border: 2px solid #6a823e;
-        }
-        .header img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 50% 33%;
-            position: absolute;
-            top: 0;
-            left: 0;
-            image-rendering: optimizeQuality;
-            image-rendering: -moz-crisp-edges;
-            image-rendering: -webkit-optimize-contrast;
-        }
-        .header-text {
-            font-weight: bold;
-            position: absolute;
-            bottom: 8px;
-            left: 26px;
-            color: #364023;
-            font-size: 4.5em;
-            font-weight: z-index 10;
-            text-shadow: 1px 1px 2px white;
-        }
-        .header-link {
-            color:#364023;
-            text-decoration: none;
-        }
+      body {
+        background-image: url("images/background.gif");
+        background-size: cover;
+        background-repeat: repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .container {
+        width: 70rem;
+        height: 82rem;
+        border: 3px solid #6a823e;
+        border-radius: 10px;
+        display: grid;
+        grid-template-areas:
+          "header header header"
+          "about main nav"
+          "about main2 nav"
+          "ad stamp statuscafe"
+          "chat calendar ad2"
+          "footer footer footer";
+        grid-template-columns: 1fr 1.9fr 0fr;
+        grid-template-rows: 1.4fr 0.7fr 1.6fr 0.5fr 1fr 0.3fr 0fr;
+        gap: 10px;
+        padding: 10px;
+        margin-top: 6px;
+        margin-bottom: 6px;
+      }
+      .header {
+        grid-area: header;
+        position: relative;
+        overflow: hidden;
+        border-radius: 5px;
+        border: 2px solid #6a823e;
+      }
+      .header img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 33%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        image-rendering: optimizeQuality;
+        image-rendering: -moz-crisp-edges;
+        image-rendering: -webkit-optimize-contrast;
+      }
+      .header-text {
+        font-weight: bold;
+        position: absolute;
+        bottom: 8px;
+        left: 26px;
+        color: #364023;
+        font-size: 4.5em;
+        font-weight: z-index 10;
+        text-shadow: 1px 1px 2px white;
+      }
+      .header-link {
+        color: #364023;
+        text-decoration: none;
+      }
 
-        .about {
-            grid-area: about;
-            background-color: #c7a39b90;
-            border: 3px solid #6a823e;
-            border-radius: 5px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 1px;
-            height: fit-content;
-        }
-        .about p {
-            color: white;
-        }
+      .about {
+        grid-area: about;
+        background-color: #c7a39b90;
+        border: 3px solid #6a823e;
+        border-radius: 5px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 1px;
+        height: fit-content;
+      }
+      .about p {
+        color: white;
+      }
 
-        .main {
-            grid-area: main;
-            background-color: #c7a39b90;
-            border: 3px solid #6a823e;
-            border-radius: 5px;
-            padding: 10px;
-            align-content: center;
-            text-align: center;
-            color: white;
-        }
-        .main p {
-            color: white;
-        }
-        .main2 {
-            grid-area: main2;
-            background-color: #c7a39b90;
-            border: 3px solid #6a823e;
-            border-radius: 5px;
-            padding: 10px;
-            align-content: center;
-            text-align: center;
-            color: white;
-            margin-top: -3px;
-        }
+      .main {
+        grid-area: main;
+        background-color: #c7a39b90;
+        border: 3px solid #6a823e;
+        border-radius: 5px;
+        padding: 10px;
+        align-content: center;
+        text-align: center;
+        color: white;
+      }
+      .main p {
+        color: white;
+      }
+      .main2 {
+        grid-area: main2;
+        background-color: #c7a39b90;
+        border: 3px solid #6a823e;
+        border-radius: 5px;
+        padding: 10px;
+        align-content: center;
+        text-align: center;
+        color: white;
+        margin-top: -3px;
+      }
 
-        #marquee {
-            grid-area: stamp;
-            width: 100%;
-            margin: auto;
-            overflow: hidden;
-            white-space: nowrap;
-            background-color: #c7a39b90;
-            padding: 6px 0;
-            text-align: center;
-            height: 71px;
-            border: 2px dotted #6a823e;
+      #marquee {
+        grid-area: stamp;
+        width: 100%;
+        margin: auto;
+        overflow: hidden;
+        white-space: nowrap;
+        background-color: #c7a39b90;
+        padding: 6px 0;
+        text-align: center;
+        height: 71px;
+        border: 2px dotted #6a823e;
+      }
+      #stamps {
+        margin-bottom: 308px;
+        display: inline-block;
+        will-change: transform;
+        animation: marquee 100s linear infinite;
+      }
+      #stamps img {
+        width: 99px;
+        height: 56px;
+        transition: all 0.2s;
+        position: relative;
+        z-index: 1;
+      }
+      #stamp img:hover {
+        transform: scale(1.2);
+        opacity: 1;
+        z-index: 100;
+      }
+      .button-box {
+        background-color: #c7a39b;
+        padding: 10px 0;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+        height: 71px;
+        border: 2px dotted #364023;
+        margin-top: -167px;
+      }
+      @keyframes marquee {
+        0% {
+          transform: translateX(0%);
         }
-        #stamps {
-            margin-bottom: 308px;
-            display: inline-block;
-            will-change: transform;
-            animation: marquee 100s linear infinite;
+        100% {
+          transform: translateX(-100%);
         }
-        #stamps img {
-            width: 99px;
-            height: 56px;
-            transition: all 0.2s;
-            position: relative;
-            z-index: 1;
-        }
-        #stamp img:hover {
-            transform: scale(1.2);
-            opacity: 1;
-            z-index: 100;
-        }
-        .button-box {
-            background-color: #c7a39b;
-            padding: 10px 0;
-            text-align: center;
-            overflow: hidden;
-            position: relative;
-            height: 71px;
-            border: 2px dotted #364023;
-            margin-top: -167px;
-        }
-        @keyframes marquee {
-            0% {
-                transform: translateX(0%);
-            }
-            100% {
-                transform: translateX(-100%);
-            }
-        }
+      }
 
-        .nav {
-            grid-area: nav;
-            background-color: #c7a39b90;
-            border: 3px solid #6a823e;
-            border-radius: 5px;
-            padding: 10px;
-            display: flex;
-            align-items: center;
-            flex-direction: column;
-            gap: 32px;
-            color: white;
-        }
-        .nav-links {
-            list-style: none;
-            padding: 0;
-            overflow-y: auto;
-        }
-        .nav-links li {
-            margin: 5px 0;
-            font-weight: bold;
-            background: linear-gradient(to bottom, #abac6c 0%, #c7a39b 100%);
-            border: 2px solid #6a823e;
-            border-radius: 5px;
-            padding: 5px 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .nav-links li a {
-            text-decoration: none;
-            color: #364023;
-            font-size: 1.2rem;
-            flex-grow: 1;
-        }
-        .nav links li a:hover {
-            font-style: oblique;
-            color: #c7a39b;
-        }
-        .footer {
-            grid-area: footer;
-            background: linear-gradient(90deg, #abac6c, #c7a39b 0%, rgb(255, 223, 231) 52%, #abac6c 100%);
-            border: 3px solid #6a823e;
-            text-align: center;
-            padding: 11px 20px 14px 23px;
-        }
+      .nav {
+        grid-area: nav;
+        background-color: #c7a39b90;
+        border: 3px solid #6a823e;
+        border-radius: 5px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 32px;
+        color: white;
+      }
+      .nav-links {
+        list-style: none;
+        padding: 0;
+        overflow-y: auto;
+      }
+      .nav-links li {
+        margin: 5px 0;
+        font-weight: bold;
+        background: linear-gradient(to bottom, #abac6c 0%, #c7a39b 100%);
+        border: 2px solid #6a823e;
+        border-radius: 5px;
+        padding: 5px 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav-links li a {
+        text-decoration: none;
+        color: #364023;
+        font-size: 1.2rem;
+        flex-grow: 1;
+      }
+      .nav links li a:hover {
+        font-style: oblique;
+        color: #c7a39b;
+      }
+      .footer {
+        grid-area: footer;
+        background: linear-gradient(
+          90deg,
+          #abac6c,
+          #c7a39b 0%,
+          rgb(255, 223, 231) 52%,
+          #abac6c 100%
+        );
+        border: 3px solid #6a823e;
+        text-align: center;
+        padding: 11px 20px 14px 23px;
+      }
     </style>
-</head>
+  </head>
 
-<body>
+  <body>
     <div class="container">
-        <div class="header">
-            <img src="images/header.jpeg">
-            <div class="header-text">cananada</div>
-        </div>
+      <div class="header">
+        <img src="images/header.jpeg" />
+        <div class="header-text">cananada</div>
+      </div>
 
-        <div class="about">
-            <center>
-                <img src="images/me.JPG" height="228" width="233">
-            </center>
-            <img src="images/divider1.gif" height="40" width="350">
-            <p> Name: Kirsten (KC)</p>
-            <p>Age: 19</p>
-            <p>Sign: Scorpio</p>
-            <p>Likes: Gaming, Nana, Smosh, Miyawaki Sakura, Sakai Moka, RnB</p>
-        </div>
+<!-- RIGHT SECTION -->
+  <!-- ABOUT ME -->
+      <div class="about">
+        <center>
+          <img src="images/me.JPG" height="228" width="233" />
+        </center>
+        <img src="images/divider1.gif" height="40" width="350" />
+        <p>Name: Kirsten (KC)</p>
+        <p>Age: 20</p>
+        <p>Sign: Scorpio</p>
+        <p>Likes: Gaming, Nana, Smosh, Miyawaki Sakura, Sakai Moka, RnB</p>
+      </div>
 
-        <div class="main">
-            <img src="images/main.png" height="150" width="350">
-            <p>hello! this is my personal website where i want to showcase things that i love and practice my coding skills :3</p>
-        </div>
+<!-- MIDDLE SECTION -->
+      <div class="main">
+        <img src="images/main.png" height="150" width="350" />
+        <p>
+          hello! this is my personal website where i want to showcase things
+          that i love and practice my coding skills :3
+        </p>
+      </div>
 
-        <div class="main2">
-            <p>
-                instagram:
-                <a href="https://www.instagram.com/kirstencanda/" target="_blank">@kirstencanda</a>
-            </p>
-        </div>
+      <div class="main2">
+        <p>
+          instagram:
+          <a href="https://www.instagram.com/kirstencanda/" target="_blank"
+            >@kirstencanda</a
+          >
+        </p>
+      </div>
 
-        <div id="marquee">
-            <div id="stamps">
-                <img src="images/animalcrossing.gif" class="marquee-item" height="47px">
-                <img src="images/caramelldansen.gif" class="marquee-item" height="47px">
-                <img src="images/iloveyou.gif" class="marquee-item" height="47px">
-                <img src="images/miku.gif" class="marquee-item" height="47px">
-                <img src="images/minecraft.png" class="marquee-item" height="47px">
-                <img src="images/nyan.gif" class="marquee-item" height="47px">
-                <img src="images/stars.gif" class="marquee-item" height="47px">
-                <img src="images/studioghibli.png" class="marquee-item" height="47px">
-            </div>
+      <div id="marquee">
+        <div id="stamps">
+          <img
+            src="images/animalcrossing.gif"
+            class="marquee-item"
+            height="47px"
+          />
+          <img
+            src="images/caramelldansen.gif"
+            class="marquee-item"
+            height="47px"
+          />
+          <img src="images/iloveyou.gif" class="marquee-item" height="47px" />
+          <img src="images/miku.gif" class="marquee-item" height="47px" />
+          <img src="images/minecraft.png" class="marquee-item" height="47px" />
+          <img src="images/nyan.gif" class="marquee-item" height="47px" />
+          <img src="images/stars.gif" class="marquee-item" height="47px" />
+          <img
+            src="images/studioghibli.png"
+            class="marquee-item"
+            height="47px"
+          />
         </div>
+      </div>
 
-        <div class="nav">
-            <img src="images/divider2.png" height="100">
-            <ul class="nav-links">
-                <li>
-                    <a href="page_progression.html" target="_blank"> page progression </a>
-                </li>
-            </ul>
-            <img src="images/divider2.png" height="100">
-        </div>
+<!-- LEFT SECTION -->
+      <div class="nav">
+        <img src="images/divider2.png" height="100" />
+        <ul class="nav-links">
+          <li>
+            <a href="website_progression.html" target="_blank">
+              website progression
+            </a>
+          </li>
+          <li>
+            <a href="genshin.html" target="_blank">
+              genshin
+            </a>
+          </li>
+        </ul>
+        <img src="images/divider2.png" height="100" />
+      </div>
 
-        <div class= "footer">
-            © 2026 cananada
-        </div>
+      <div class="footer">© 2026 cananada</div>
     </div>
-
-</body>
+  </body>
 </html>

@@ -28,12 +28,11 @@
             display: grid;
             align-content: stretch;
             grid-template-areas:
-                "header header"
-                "akasha team-builder"
-                "code-redeemer update-countdown"
-                "footer footer";
-            grid-template-columns: 1fr 1.9fr;
-            grid-template-rows: 18rem max-content minmax(12rem, 1fr) 3rem;
+                "header"
+                "carousel"
+                "footer";
+            grid-template-columns: 1fr;
+            grid-template-rows: 18rem minmax(0, 1fr) 3rem;
             gap: 10px;
             padding: 10px;
             margin-top: 6px;
@@ -89,21 +88,57 @@
             border-bottom: 2px solid #526b43;
         }
 
-        .notes-panel,
-        .update-countdown-panel {
+        .carousel {
+            grid-area: carousel;
             align-self: stretch;
-            height: 100%;
             min-height: 0;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
 
-        .update-countdown-panel iframe {
+        .carousel iframe {
             flex: 1;
-            height: auto;
             min-height: 0;
             display: block;
+            width: 100%;
+            border: none;
+        }
+
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 10px 0 2px;
+        }
+
+        .carousel-controls button {
+            padding: 6px 12px;
+            color: white;
+            background: #436447;
+            border: 2px solid #526b43;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .carousel-controls button:hover,
+        .carousel-controls button:focus-visible {
+            background: #364023;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            gap: 6px;
+        }
+
+        .carousel-indicators button[aria-current="true"] {
+            background: #c7a39b;
+            color: #364023;
+        }
+
+        .carousel-link {
+            color: white;
         }
 
         .notes-container {
@@ -197,70 +232,29 @@
     <div class="container">
         <div class="header">
             <img src="images/genshin_columbina.jpg">
-            <div class="header-text">cananada</div>
+            <a href="index.html"><div class="header-text">cananada</div></a>
         </div>
 
-<!-- AKASHA -->
-        <div class="textbox-container" style="grid-area: akasha;">
+        <!-- WEBSITE CAROUSEL -->
+        <div class="textbox-container carousel">
             <div class="titlebar">
-                <span>Akasha</span>
+                <span id="carousel-title" aria-live="polite">Akasha</span>
+                <a class="carousel-link" id="carousel-link" href="https://akasha.cv/profile/820562183" target="_blank" rel="noopener noreferrer">Open website</a>
             </div>
-            
+
             <iframe
                 src="https://akasha.cv/profile/820562183"
                 title="Akasha"
-                height="400"
-                style="width: 100%; border: none;"
+                id="carousel-frame"
                 loading="lazy">
             </iframe>
 
-        </div>
-
-<!-- MONDLAB -->
-      <div class="textbox-container" style="grid-area: team-builder;">
-        <div class="titlebar">
-          <span>MondLab Team Builder</span>
-        </div>
-        
-        <iframe
-            src="https://mondlab.net/"
-            title="MondLab Team Builder"
-            height="400"
-            style="width: 100%; border: none;"
-            loading="lazy">
-        </iframe>
-    </div>
-
-<!-- CODE REDEEMER -->
-        <div class="textbox-container code-redeemer-panel" style="grid-area: code-redeemer;">
-            <div class="titlebar">
-                <span>Code Redeemer</span>
+            <div class="carousel-controls" aria-label="Website carousel controls">
+                <button type="button" id="carousel-previous" aria-label="Previous website">&lt;</button>
+                <div class="carousel-indicators" id="carousel-indicators" role="group" aria-label="Choose a website"></div>
+                <button type="button" id="carousel-next" aria-label="Next website">&gt;</button>
             </div>
-
-            <iframe
-                src="https://genshin.hoyoverse.com/en/gift"
-                title="Code Redeemer"
-                height="439"
-                style="width: 100%; border: none;"
-                loading="lazy">
-            </iframe>
-
         </div>
-
-<!-- UPDATE COUNTDOWN -->
-       <div class="textbox-container update-countdown-panel" style="grid-area: update-countdown;">
-        <div class="titlebar">
-          <span>Update Countdown</span>
-        </div>
-        
-        <iframe
-            src="https://genshin-countdown.gengamer.in/"
-            title="Update Countdown"
-            height="400"
-            style="width: 100%; border: none;"
-            loading="lazy">
-        </iframe>
-    </div>
 
 
     <div class= "footer">
@@ -268,5 +262,49 @@
         </div>
     </div>
 
+    <script>
+        const websites = [
+            { name: "Akasha", url: "https://akasha.cv/profile/820562183" },
+            { name: "MondLab Team Builder", url: "https://mondlab.net/" },
+            { name: "Code Redeemer", url: "https://genshin.hoyoverse.com/en/gift" },
+            { name: "Update Countdown", url: "https://genshin-countdown.gengamer.in/" },
+            { name: "Genshin Impact Map", url: "https://genshin-impact-map.appsample.com/" },
+        ];
+        const frame = document.getElementById("carousel-frame");
+        const title = document.getElementById("carousel-title");
+        const link = document.getElementById("carousel-link");
+        const indicators = document.getElementById("carousel-indicators");
+        let currentWebsite = 0;
+
+        function showWebsite(index) {
+            currentWebsite = (index + websites.length) % websites.length;
+            const website = websites[currentWebsite];
+            frame.src = website.url;
+            frame.title = website.name;
+            title.textContent = website.name;
+            link.href = website.url;
+
+            indicators.querySelectorAll("button").forEach((button, buttonIndex) => {
+                button.setAttribute("aria-current", String(buttonIndex === currentWebsite));
+            });
+        }
+
+        websites.forEach((website, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = String(index + 1);
+            button.setAttribute("aria-label", `Show ${website.name}`);
+            button.addEventListener("click", () => showWebsite(index));
+            indicators.appendChild(button);
+        });
+
+        document.getElementById("carousel-previous").addEventListener("click", () => {
+            showWebsite(currentWebsite - 1);
+        });
+        document.getElementById("carousel-next").addEventListener("click", () => {
+            showWebsite(currentWebsite + 1);
+        });
+        showWebsite(currentWebsite);
+    </script>
 </body>
 </html>

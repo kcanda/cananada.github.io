@@ -30,7 +30,7 @@
             grid-template-areas:
                 "header header"
                 "akasha team-builder"
-                "notes update-countdown"
+                "code-redeemer update-countdown"
                 "footer footer";
             grid-template-columns: 1fr 1.9fr;
             grid-template-rows: 18rem max-content minmax(12rem, 1fr) 3rem;
@@ -231,15 +231,20 @@
         </iframe>
     </div>
 
-<!-- NOTES -->
-        <div class="textbox-container notes-panel" style="grid-area: notes;">
+<!-- CODE REDEEMER -->
+        <div class="textbox-container code-redeemer-panel" style="grid-area: code-redeemer;">
             <div class="titlebar">
-                <span>Notes</span>
+                <span>Code Redeemer</span>
             </div>
-            <div class="notes-container">
-                <textarea class="notes-textarea" placeholder="Write any notes here..."></textarea>
-                <button class="notes-button">Save Notes</button>
-            </div>
+
+            <iframe
+                src="https://genshin.hoyoverse.com/en/gift"
+                title="Code Redeemer"
+                height="439"
+                style="width: 100%; border: none;"
+                loading="lazy">
+            </iframe>
+
         </div>
 
 <!-- UPDATE COUNTDOWN -->

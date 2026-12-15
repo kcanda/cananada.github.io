@@ -6,3 +6,4 @@ Current pages:
 - index page
 - website progression page
 - genshin resources page
+- artwork showcase page
